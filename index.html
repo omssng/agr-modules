@@ -42,7 +42,7 @@
   #title b{display:block;font-size:14px}
   #title span{color:var(--muted);font-size:11px}
 
-  .node{cursor:pointer}
+  .node.go{cursor:pointer}
   .node .base{fill:var(--panel)}
   .node .card{fill:var(--c);fill-opacity:.13;stroke:var(--c);stroke-width:1.6}
   .node.k-mod .card{fill-opacity:.2;stroke-width:2}
@@ -52,7 +52,6 @@
   .node .ttl{font-size:13.5px;font-weight:600;fill:var(--ink)}
   .node .sh{font-size:11px;fill:var(--muted)}
   .node:hover .card{fill-opacity:.32}
-  .node.sel .card{stroke-width:4;fill-opacity:.34}
   .node.lit .card{stroke-width:2.8}
   .node.dim{opacity:.28}
 
@@ -64,7 +63,7 @@
   .edge.dim{opacity:.1}
   .edge.k-res.lit,.edge.k-res.hov{opacity:.9;stroke-width:1.8}
   .edge.k-res.dim{opacity:.07}
-  .ehit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke;cursor:help}
+  .ehit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}
   .elab{cursor:help}
   .elab rect{fill:var(--panel);stroke-width:1}
   .elab text{font-size:10.5px}
@@ -81,37 +80,27 @@
   #etip .lb{color:var(--muted);font-size:11px;margin-top:6px}
   #etip .fmt{font:700 10.5px ui-monospace,Consolas,monospace;border:1px solid var(--chipbd);background:var(--chipbg);color:var(--chipink);border-radius:5px;padding:0 5px;margin-left:6px}
 
-  #detail{width:370px;flex:0 0 370px;height:100%;background:var(--panel);border-left:1px solid var(--line);padding:18px 18px 40px;overflow-y:auto;display:none;position:relative;z-index:20;
-    scrollbar-width:thin;scrollbar-color:var(--line) transparent}
-  #detail.on{display:block}
-  #detail .x{position:absolute;top:12px;right:14px;cursor:pointer;color:var(--muted);font-size:20px;line-height:1}
-  #detail .kind{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:10px}
-  #detail .code{font-family:ui-monospace,"SF Mono",Menlo,Consolas,monospace;font-size:20px;font-weight:700;color:var(--n-mod)}
-  #detail .title{font-size:16px;margin:2px 24px 8px 0;font-weight:600}
-  #detail .desc{margin:6px 0 8px}
-  #detail .sub{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:10px;margin:16px 0 6px}
-  #detail .chk{display:flex;gap:8px;padding:3px 0}
-  #detail .chk .n{flex:0 0 46px;font:700 11.5px ui-monospace,Consolas,monospace;color:var(--n-mod)}
-  #detail .note{border-left:3px solid var(--warn);background:var(--bg);padding:7px 10px;border-radius:0 6px 6px 0;font-size:12px;color:var(--ink);margin-top:10px}
-  #detail .lnk{display:block;border:1px solid var(--line);border-left:3px solid var(--kc);border-radius:8px;padding:7px 10px;margin-bottom:6px;cursor:pointer}
-  #detail .lnk:hover{border-color:var(--accent);border-left-color:var(--kc)}
-  #detail .lnk b{font-weight:600}
-  #detail .lnk span{display:block;color:var(--muted);font-size:11.5px}
-  #detail ul{margin:0;padding-left:18px}
-  #detail li{margin:3px 0}
-  #detail .pill{display:inline-block;font:700 11px ui-monospace,Consolas,monospace;border:1px solid var(--chipbd);background:var(--chipbg);color:var(--chipink);border-radius:5px;padding:1px 6px;margin-left:6px;vertical-align:1px}
-  #detail a.nd{color:var(--accent);cursor:pointer}
-  #detail .go{display:inline-block;margin:6px 0 2px;border:1px solid var(--accent);color:var(--accent);border-radius:8px;padding:6px 12px;text-decoration:none}
-  #detail .soon{margin:8px 0 2px;border:1px dashed var(--chipbd);color:var(--muted);border-radius:8px;padding:7px 12px;font-size:12px}
-  #detail .oval{display:inline-block;border:1.5px solid var(--kc);color:var(--kc);background:color-mix(in srgb,var(--kc) 12%,transparent);border-radius:999px;padding:3px 12px;font-size:12.5px;font-weight:600;line-height:1.35}
-  #detail .lnk span.pill{display:inline-block;color:var(--chipink);font-size:11px}
-  #detail .lnk span.oval{display:inline-block;margin-top:6px;color:var(--kc);font-size:11.5px;padding:2px 10px}
+  #card{position:absolute;right:14px;top:64px;z-index:15;width:320px;max-width:calc(100% - 28px);display:none;pointer-events:none;
+    background:var(--panel);border:1px solid var(--line);border-top:3px solid var(--c);border-radius:10px;box-shadow:var(--shadow);padding:12px 14px;font-size:12.5px}
+  #card.on{display:block}
+  #card.left{right:auto;left:14px}
+  #card .kind{color:var(--muted);text-transform:uppercase;letter-spacing:.08em;font-size:10px}
+  #card .title{font-size:15px;font-weight:600;margin:2px 0 6px;color:var(--c)}
+  #card .note{color:var(--muted);margin-top:6px;font-size:11.5px}
+  #card .foot{border-top:1px solid var(--line);margin-top:10px;padding-top:8px;color:var(--muted);font-size:11.5px}
+  #card .foot.go{color:var(--accent);font-weight:600}
 
-  #legend{position:absolute;left:14px;bottom:14px;z-index:5;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:10px 14px;font-size:11.5px;display:flex;gap:24px}
-  #legend h4{margin:0 0 5px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
-  #legend .li{display:flex;align-items:center;gap:8px;padding:1px 0;white-space:nowrap}
-  #legend .sw{width:13px;height:13px;border-radius:3px;border:1.2px solid var(--line);background:var(--panel);position:relative;overflow:hidden}
-  #legend .sw i{position:absolute;left:0;top:0;bottom:0;width:4px}
+  /* подвал с обозначениями, как в графе IFC-проверок: спрятан внизу, поднимается стрелкой */
+  #dock{position:absolute;left:0;right:0;bottom:0;z-index:8}
+  #dockBtn{position:absolute;bottom:100%;left:50%;transform:translateX(-50%);width:48px;height:21px;padding:0;display:flex;align-items:center;justify-content:center;
+    background:var(--panel);color:var(--muted);border:1px solid var(--line);border-bottom:0;border-radius:8px 8px 0 0;box-shadow:0 -3px 10px rgba(16,24,40,.12);clip-path:inset(-14px -14px 0 -14px);cursor:pointer}
+  #dockBtn:hover{color:var(--ink)}
+  body.dock-open #dockBtn{bottom:calc(100% - 1px)}
+  body.dock-open #dockBtn svg{transform:rotate(180deg)}
+  #dockRow{display:none;flex-wrap:wrap;justify-content:center;gap:8px 36px;padding:8px 14px;background:var(--panel);border-top:1px solid var(--line);font-size:11px;line-height:1.35}
+  body.dock-open #dockRow{display:flex}
+  #dockRow h4{margin:0 0 3px;font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted);font-weight:600}
+  #dockRow .li{display:flex;align-items:center;gap:7px;min-height:15px;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -127,12 +116,17 @@
     <defs id="defs"></defs>
     <g id="vp"><g id="gE"></g><g id="gN"></g><g id="gL"></g></g>
   </svg>
-  <div id="legend"></div>
+  <footer id="dock">
+    <button type="button" id="dockBtn" title="Условные обозначения" aria-label="условные обозначения" aria-expanded="false">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+    </button>
+    <div id="dockRow"></div>
+  </footer>
   <div id="etip"></div>
+  <div id="card"></div>
 </main>
-<aside id="detail"><span class="x" id="close">×</span><div id="dBody"></div></aside>
 
-<script src="modules.js?v=1796732094"></script>
+<script src="modules.js?v=1796738836"></script>
 <script>
 (() => {
 const M = window.MODEL;
@@ -168,15 +162,15 @@ const edges = M.edges.map((e, i) => ({ ...e, i,
   why: e.why || (e.kind === 'res' ? 'Эксперт видит результаты всех модулей в одном отчёте.' : '') }));
 
 const params = new URLSearchParams(location.search);
-const S = { view: 'tb', lab: true, res: params.get('res') !== '0', sel: null, k: 1, tx: 0, ty: 0 };
+const S = { view: 'tb', lab: true, res: params.get('res') !== '0', k: 1, tx: 0, ty: 0 };
 $('#ver').textContent = 'редакция ' + M.version;
 $('#showRes').checked = S.res;
 
 // стрелка берёт цвет узла, из которого выходит; вид связи показан штрихом
 const defs = $('#defs');
 for (const k in HUE) {
-  const m = el('marker', { id: 'ar-' + k, viewBox: '0 0 10 10', refX: 9, refY: 5, markerWidth: 10, markerHeight: 10, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }, defs);
-  el('path', { d: 'M1 1L9 5L1 9', fill: 'none', stroke: hue(k), 'stroke-width': 1.7, 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, m);
+  const m = el('marker', { id: 'ar-' + k, viewBox: '0 0 10 10', refX: 10, refY: 5, markerWidth: 14, markerHeight: 14, orient: 'auto-start-reverse', markerUnits: 'userSpaceOnUse' }, defs);
+  el('path', { d: 'M2 0.8L10 5L2 9.2Z', fill: hue(k) }, m);
 }
 const edgeKey = e => e.kind === 'ext' ? 'ext' : hueKey(byId[e.from]);
 
@@ -219,7 +213,7 @@ function layout() {
     let prev = -1e9;
     list.forEach((it, i) => {
       let pos;
-      if (len > 300) { // длинная плашка: выход напротив адресата
+      if (len > 300 && id !== 'rep') { // длинная плашка: выход напротив адресата
         const oc = horiz ? other(it).cx : other(it).cy;
         pos = Math.max(start + 24, Math.min(start + len - 24, oc));
         if (pos - prev < 16) pos = prev + 16;
@@ -263,17 +257,16 @@ function draw() {
   // узлы: у каждого свой цвет, номер модуля — плашкой на верхней кромке
   for (const n of nodes) {
     const b = box(n.id), c = hue(hueKey(n));
-    const g = el('g', { class: `node k-${n.kind}`, transform: `translate(${b.x},${b.y})` }, gN);
+    const g = el('g', { class: `node k-${n.kind}${n.link ? ' go' : ''}`, transform: `translate(${b.x},${b.y})` }, gN);
     n.g = g; g.style.setProperty('--c', c);
     el('rect', { class: 'base', width: b.w, height: b.h, rx: 10 }, g);
     el('rect', { class: 'card', width: b.w, height: b.h, rx: 10 }, g);
     const cx = b.w / 2;
     el('text', { class: 'ttl', x: cx, y: b.h / 2 - 3, 'text-anchor': 'middle' }, g).textContent = n.title;
     el('text', { class: 'sh', x: cx, y: b.h / 2 + 15, 'text-anchor': 'middle' }, g).textContent = n.short;
-    if (n.kind === 'mod') el('title', {}, g).textContent = n.link ? 'Открыть граф проверок модуля' : 'В будущем: переход на граф проверок модуля';
-    g.addEventListener('mouseenter', () => hoverNode(n, true));
-    g.addEventListener('mouseleave', () => hoverNode(n, false));
-    g.addEventListener('click', ev => { ev.stopPropagation(); if (n.link) location.href = n.link; else select({ node: n.id }); });
+    g.addEventListener('mouseenter', () => { hoverNode(n, true); showCard(n); });
+    g.addEventListener('mouseleave', () => { hoverNode(n, false); hideCard(); });
+    if (n.link) g.addEventListener('click', () => { location.href = n.link; });
   }
   restyle();
 }
@@ -285,7 +278,6 @@ function bindEdge(target, e) {
   target.addEventListener('mouseenter', ev => { hoverEdge(e, true); showTip(e, ev); });
   target.addEventListener('mousemove', ev => placeTip(ev));
   target.addEventListener('mouseleave', () => { hoverEdge(e, false); tip.style.display = 'none'; });
-  target.addEventListener('click', ev => { ev.stopPropagation(); select({ edge: e.i }); });
 }
 function showTip(e, ev) {
   const k = M.kinds[e.kind];
@@ -302,6 +294,28 @@ function placeTip(ev) {
   if (y + r.height > innerHeight - 8) y = innerHeight - r.height - 8;
   tip.style.left = x + 'px'; tip.style.top = y + 'px';
 }
+// плашка с описанием блока при наведении
+const card = $('#card');
+function showCard(n) {
+  if (drag) return;
+  const foot = n.link ? '<div class="foot go">Нажмите, чтобы открыть граф проверок ↗</div>'
+    : n.kind === 'mod' ? '<div class="foot">Граф проверок этого модуля пока не сделан.</div>' : '';
+  card.style.setProperty('--c', hue(hueKey(n)));
+  card.innerHTML = `<div class="kind">${esc(NODE_KIND_NAME[n.kind])}</div>
+    <div class="title">${esc(n.title)}</div>
+    <div>${esc(n.what || '')}</div>
+    ${n.note ? `<div class="note">${esc(n.note)}</div>` : ''}${foot}`;
+  card.classList.remove('left');
+  card.style.top = '';
+  card.classList.add('on');
+  // плашка справа; если там она закрыла бы сам блок, уходит налево, а под широким блоком встаёт ниже него
+  const b = n.g.getBoundingClientRect();
+  const covers = () => { const c = card.getBoundingClientRect(); return b.right > c.left && b.left < c.right && b.bottom > c.top && b.top < c.bottom; };
+  if (covers()) card.classList.add('left');
+  if (covers()) { card.classList.remove('left'); card.style.top = (b.bottom - card.parentElement.getBoundingClientRect().top + 10) + 'px'; }
+}
+function hideCard() { card.classList.remove('on'); }
+
 let hov = null;
 function hoverEdge(e, on) { hov = on ? { edge: e.i } : null; restyle(); }
 function hoverNode(n, on) { hov = on ? { node: n.id } : null; restyle(); }
@@ -313,11 +327,10 @@ function focusSet(f) {
   return { E, N };
 }
 function restyle() {
-  const f = focusSet(hov || S.sel);
+  const f = focusSet(hov);
   for (const n of nodes) {
-    n.g.classList.toggle('sel', !!S.sel && S.sel.node === n.id);
     n.g.classList.toggle('dim', !!f && !f.N.has(n.id));
-    n.g.classList.toggle('lit', !!f && f.N.has(n.id) && !(S.sel && S.sel.node === n.id));
+    n.g.classList.toggle('lit', !!f && f.N.has(n.id));
   }
   for (const e of G.ve) {
     const on = f && f.E.has(e.i);
@@ -326,47 +339,13 @@ function restyle() {
   }
 }
 
-// ---------- панель справа ----------
-function select(s) {
-  S.sel = s; tip.style.display = 'none';
-  const d = $('#detail'), body = $('#dBody');
-  if (!s) { d.classList.remove('on'); restyle(); return; }
-  d.classList.add('on');
-  if (s.node) {
-    const n = byId[s.node];
-    const ins = edges.filter(e => e.to === n.id && (S.res || e.kind !== 'res'));
-    const outs = edges.filter(e => e.from === n.id && (S.res || e.kind !== 'res'));
-    const lnk = (e, other) => `<a class="lnk" data-e="${e.i}" style="--kc:${hue(edgeKey(e))}"><b>${esc(byId[other].title)}</b>${e.fmt ? `<span class="pill">${esc(e.fmt)}</span>` : ''}<br><span class="oval">${esc(e.label)}</span></a>`;
-    body.innerHTML = `<div class="kind">${esc(NODE_KIND_NAME[n.kind])}</div>
-      ${n.num ? `<div class="code" style="color:${hue(hueKey(n))}">${esc(n.num)}</div>` : ''}
-      <div class="title">${esc(n.title)}</div>
-      <div class="desc">${esc(n.what || '')}</div>
-      ${n.kind !== 'mod' ? '' : n.link ? `<a class="go" href="${esc(n.link)}">Открыть граф проверок ↗</a>` : '<div class="soon">В будущем: переход на граф проверок модуля</div>'}
-      ${n.checks ? `<div class="sub">Проверки · предварительно</div>${n.checks.map(([a, b]) => `<div class="chk"><span class="n" style="color:${hue(hueKey(n))}">${esc(a)}</span><span>${esc(b)}</span></div>`).join('')}` : ''}
-      ${n.note ? `<div class="note">${esc(n.note)}</div>` : ''}
-      ${ins.length ? `<div class="sub">Получает · ${ins.length}</div>${ins.map(e => lnk(e, e.from)).join('')}` : ''}
-      ${outs.length ? `<div class="sub">Отдаёт · ${outs.length}</div>${outs.map(e => lnk(e, e.to)).join('')}` : ''}`;
-  } else {
-    const e = edges[s.edge], k = M.kinds[e.kind];
-    body.innerHTML = `<div class="kind" style="color:${hue(edgeKey(e))}">связь · ${esc(k.name)}</div>
-      <div class="title"><a class="nd" data-n="${e.from}">${esc(byId[e.from].title)}</a> → <a class="nd" data-n="${e.to}">${esc(byId[e.to].title)}</a>${e.fmt ? `<span class="pill">${esc(e.fmt)}</span>` : ''}</div>
-      <div class="desc" style="--kc:${hue(edgeKey(e))}"><span class="oval">${esc(e.label)}</span></div>
-      <div class="sub">Что передаёт</div><ul>${e.items.map(i => `<li>${esc(i)}</li>`).join('')}</ul>
-      ${e.why ? `<div class="sub">Зачем</div><div class="desc">${esc(e.why)}</div>` : ''}`;
-  }
-  body.querySelectorAll('[data-e]').forEach(a => a.onclick = () => select({ edge: +a.dataset.e }));
-  body.querySelectorAll('[data-n]').forEach(a => a.onclick = () => select({ node: a.dataset.n }));
-  restyle();
-}
-$('#close').onclick = () => select(null);
-
 // ---------- масштаб и сдвиг ----------
 const svg = $('#svg'), vp = $('#vp');
 function apply() { vp.setAttribute('transform', `translate(${S.tx},${S.ty}) scale(${S.k})`); }
 function fit() {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const n of nodes) { const b = box(n.id); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h); }
-  const r = svg.getBoundingClientRect(), top = 64, bottom = 20 + ($('#legend').offsetHeight || 0), side = 30;
+  const r = svg.getBoundingClientRect(), top = 64, bottom = 30 + $('#dockRow').offsetHeight, side = 30;
   const k = Math.min((r.width - 2 * side) / (x1 - x0), (r.height - top - bottom) / (y1 - y0), 1.4);
   S.k = k; S.tx = side + (r.width - 2 * side - (x1 - x0) * k) / 2 - x0 * k; S.ty = top + (r.height - top - bottom - (y1 - y0) * k) / 2 - y0 * k; apply();
 }
@@ -376,13 +355,13 @@ svg.addEventListener('wheel', ev => {
   S.tx = mx - (mx - S.tx) * q; S.ty = my - (my - S.ty) * q; S.k = k; apply();
 }, { passive: false });
 let drag = null;
-svg.addEventListener('mousedown', ev => { drag = { x: ev.clientX, y: ev.clientY, tx: S.tx, ty: S.ty, moved: false }; svg.classList.add('drag'); });
-addEventListener('mousemove', ev => { if (!drag) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; if (Math.abs(dx) + Math.abs(dy) > 3) drag.moved = true; S.tx = drag.tx + dx; S.ty = drag.ty + dy; apply(); });
-addEventListener('mouseup', () => { if (drag && !drag.moved && !hov) select(null); drag = null; svg.classList.remove('drag'); });
+svg.addEventListener('mousedown', ev => { drag = { x: ev.clientX, y: ev.clientY, tx: S.tx, ty: S.ty, }; svg.classList.add('drag'); });
+addEventListener('mousemove', ev => { if (!drag) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; S.tx = drag.tx + dx; S.ty = drag.ty + dy; apply(); });
+addEventListener('mouseup', () => { drag = null; svg.classList.remove('drag'); });
 
 // ---------- переключатели ----------
 function syncUrl() { const p = new URLSearchParams(); if (!S.res) p.set('res', '0'); history.replaceState(null, '', '?' + p); }
-$('#showRes').onchange = e => { S.res = e.target.checked; render(false); if (S.sel) select(S.sel); };
+$('#showRes').onchange = e => { S.res = e.target.checked; render(false); };
 $('#fit').onclick = fit;
 function render(refit) {
   draw(); syncUrl(); if (refit) fit();
@@ -390,11 +369,18 @@ function render(refit) {
 
 // ---------- обозначения ----------
 (function legend() {
-  const line = (dash) => `<svg width="34" height="10"><line x1="1" y1="5" x2="26" y2="5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="${dash}"/><path d="M24 1L31 5L24 9" fill="none" stroke="var(--muted)" stroke-width="1.6"/></svg>`;
+  const line = (dash) => `<svg width="34" height="10"><line x1="1" y1="5" x2="26" y2="5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="${dash}"/><path d="M23 0.8L31 5L23 9.2Z" fill="var(--muted)"/></svg>`;
   const kinds = [['', 'файл из заявки или данные модуля'], ['6 4', 'внешние данные'], ['2 4', 'результат в отчёт'], ['8 3', 'передача наружу']];
-  $('#legend').innerHTML = `<div><h4>Связи</h4>${kinds.map(([d, name]) => `<div class="li">${line(d)}${name}</div>`).join('')}</div>
+  $('#dockRow').innerHTML = `<div><h4>Связи</h4>${kinds.map(([d, name]) => `<div class="li">${line(d)}${name}</div>`).join('')}</div>
     <div><h4>Цвет</h4><div class="li">у каждого модуля свой</div><div class="li">стрелка — цвета того,</div><div class="li">кто отдаёт данные</div><div class="li" style="color:var(--muted);margin-top:4px">наведите на связь — что передаёт</div></div>`;
 })();
+
+$('#dockBtn').onclick = () => {
+  const open = document.body.classList.toggle('dock-open');
+  $('#dockBtn').setAttribute('aria-expanded', open);
+  $('#dockBtn').title = open ? 'Скрыть' : 'Условные обозначения';
+  fit();
+};
 
 addEventListener('resize', fit);
 render(true);
