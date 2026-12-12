@@ -126,7 +126,7 @@
   <div id="card"></div>
 </main>
 
-<script src="modules.js?v=1797109410"></script>
+<script src="modules.js?v=1797109474"></script>
 <script>
 (() => {
 const M = window.MODEL;
@@ -375,7 +375,7 @@ function render(refit) {
 // ---------- обозначения ----------
 (function legend() {
   const line = (dash) => `<svg width="34" height="10"><line x1="1" y1="5" x2="26" y2="5" stroke="var(--muted)" stroke-width="2" stroke-dasharray="${dash}"/><path d="M23 0.8L31 5L23 9.2Z" fill="var(--muted)"/></svg>`;
-  const kinds = [['', 'файл из заявки или данные модуля'], ['6 4', 'внешние данные'], ['2 4', 'результат в отчёт'], ['8 3', 'передача наружу']];
+  const kinds = [['', 'файл из заявки или данные модуля'], ['6 4', 'внешние данные'], ['2 4', 'результат в отчёт']];
   $('#dockRow').innerHTML = `<div><h4>Связи</h4>${kinds.map(([d, name]) => `<div class="li">${line(d)}${name}</div>`).join('')}</div>
     <div><h4>Цвет</h4><div class="li">у каждого модуля свой</div><div class="li">стрелка — цвета того,</div><div class="li">кто отдаёт данные</div><div class="li" style="color:var(--muted);margin-top:4px">наведите на связь — что передаёт</div></div>`;
 })();
