@@ -30,16 +30,7 @@
   #svg{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:grab}
   #svg.drag{cursor:grabbing}
 
-  .topbar{position:absolute;left:50%;top:12px;transform:translateX(-50%);z-index:6;display:flex;gap:10px;align-items:center}
-  .seg{display:flex;gap:3px;background:var(--panel);border:1px solid var(--line);border-radius:9px;padding:3px;box-shadow:var(--shadow)}
-  .seg button{border:0;background:transparent;color:var(--muted);padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;white-space:nowrap}
-  .seg button.on{background:var(--bg);color:var(--ink);font-weight:600}
-  .seg label{display:flex;align-items:center;gap:6px;padding:6px 9px;font-size:12px;color:var(--muted);cursor:pointer;user-select:none;white-space:nowrap}
-  .seg label:has(input:checked){color:var(--ink)}
-  .btn{border:1px solid var(--line);background:var(--panel);color:var(--ink);border-radius:8px;padding:7px 10px;cursor:pointer;font-size:12px;box-shadow:var(--shadow)}
-  .btn:hover{border-color:var(--accent);color:var(--accent)}
   #title{position:absolute;left:16px;top:14px;z-index:5;pointer-events:none}
-  @media (max-width:900px){.topbar{top:56px}}
   #title b{display:block;font-size:14px}
   #title span{color:var(--muted);font-size:11px}
 
@@ -112,12 +103,6 @@
 <body>
 <main>
   <div id="title"><b>Модули проверки АГР</b><span id="ver"></span></div>
-  <div class="topbar">
-    <button class="btn" id="fit" title="Показать всё">⤢</button>
-    <div class="seg">
-      <label><input type="checkbox" id="showRes"> Связи в отчёт</label>
-    </div>
-  </div>
   <svg id="svg" xmlns="http://www.w3.org/2000/svg">
     <defs id="defs"></defs>
     <g id="vp"><g id="gE"></g><g id="gN"></g><g id="gL"></g></g>
@@ -132,7 +117,7 @@
   <div id="card"></div>
 </main>
 
-<script src="modules.js?v=1797110511"></script>
+<script src="modules.js?v=1797110661"></script>
 <script>
 (() => {
 const M = window.MODEL;
@@ -169,10 +154,8 @@ const edges = M.edges.map((e, i) => ({ ...e, i,
   items: e.items || (e.kind === 'res' ? ['Статус и текст сообщения по каждой проверке модуля'] : []),
   why: e.why || (e.kind === 'res' ? 'Эксперт видит результаты всех модулей в одном отчёте.' : '') }));
 
-const params = new URLSearchParams(location.search);
-const S = { view: 'tb', lab: true, res: params.get('res') === '1', k: 1, tx: 0, ty: 0 };
+const S = { view: 'tb', lab: true, k: 1, tx: 0, ty: 0 };
 $('#ver').textContent = 'редакция ' + M.version;
-$('#showRes').checked = S.res;
 
 // стрелка берёт цвет узла, из которого выходит; вид связи показан штрихом
 const defs = $('#defs');
@@ -185,7 +168,7 @@ const edgeKey = e => e.kind === 'ext' ? 'ext' : hueKey(byId[e.from]);
 // ---------- геометрия ----------
 let G = {};
 function box(id) { const n = byId[id]; const [x, y, w, h] = n[S.view]; return { x, y, w, h, cx: x + w / 2, cy: y + h / 2 }; }
-function visEdges() { return edges.filter(e => S.res || e.kind !== 'res'); }
+function visEdges() { return edges; }
 
 function sides(e) {
   const a = box(e.from), b = box(e.to);
@@ -378,7 +361,7 @@ function apply() { vp.setAttribute('transform', `translate(${S.tx},${S.ty}) scal
 function fit() {
   let x0 = 1e9, y0 = 1e9, x1 = -1e9, y1 = -1e9;
   for (const n of nodes) { const b = box(n.id); x0 = Math.min(x0, b.x); y0 = Math.min(y0, b.y); x1 = Math.max(x1, b.x + b.w); y1 = Math.max(y1, b.y + b.h); }
-  const r = svg.getBoundingClientRect(), top = innerWidth <= 900 ? 100 : 64, bottom = 30 + $('#dockRow').offsetHeight, side = 30;
+  const r = svg.getBoundingClientRect(), top = 64, bottom = 30 + $('#dockRow').offsetHeight, side = 30;
   const k = Math.min((r.width - 2 * side) / (x1 - x0), (r.height - top - bottom) / (y1 - y0), 1.4);
   S.k = k; S.tx = side + (r.width - 2 * side - (x1 - x0) * k) / 2 - x0 * k; S.ty = top + (r.height - top - bottom - (y1 - y0) * k) / 2 - y0 * k; apply();
 }
@@ -391,14 +374,6 @@ let drag = null;
 svg.addEventListener('mousedown', ev => { drag = { x: ev.clientX, y: ev.clientY, tx: S.tx, ty: S.ty, }; svg.classList.add('drag'); });
 addEventListener('mousemove', ev => { if (!drag) return; const dx = ev.clientX - drag.x, dy = ev.clientY - drag.y; S.tx = drag.tx + dx; S.ty = drag.ty + dy; apply(); });
 addEventListener('mouseup', () => { drag = null; svg.classList.remove('drag'); });
-
-// ---------- переключатели ----------
-function syncUrl() { const p = new URLSearchParams(); if (S.res) p.set('res', '1'); history.replaceState(null, '', '?' + p); }
-$('#showRes').onchange = e => { S.res = e.target.checked; render(false); };
-$('#fit').onclick = fit;
-function render(refit) {
-  draw(); syncUrl(); if (refit) fit();
-}
 
 // ---------- обозначения ----------
 (function legend() {
@@ -416,7 +391,7 @@ $('#dockBtn').onclick = () => {
 };
 
 addEventListener('resize', fit);
-render(true);
+draw(); fit();
 })();
 </script>
 </body>
