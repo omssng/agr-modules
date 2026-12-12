@@ -126,7 +126,7 @@
   <div id="card"></div>
 </main>
 
-<script src="modules.js?v=1797109083"></script>
+<script src="modules.js?v=1797109277"></script>
 <script>
 (() => {
 const M = window.MODEL;
@@ -182,6 +182,7 @@ function visEdges() { return edges.filter(e => S.res || e.kind !== 'res'); }
 
 function sides(e) {
   const a = box(e.from), b = box(e.to);
+  if (e.route) return [e.route, e.route];
   if (S.view === 'tb') {
     if (b.y >= a.y + a.h + 6) return ['b', 't'];
     if (b.x >= a.x + a.w) return ['r', 'l'];
@@ -228,7 +229,7 @@ function layout() {
     const [x0, y0] = e.p0, [x1, y1] = e.p1;
     const d0 = DIR[e.sa], d1 = DIR[e.sb];
     const dist = Math.hypot(x1 - x0, y1 - y0);
-    const k = Math.max(28, Math.min(160, dist * 0.42));
+    const k = e.route ? Math.min(100, 40 + dist * 0.12) : Math.max(28, Math.min(160, dist * 0.42));
     e.c = [x0, y0, x0 + d0[0] * k, y0 + d0[1] * k, x1 + d1[0] * k, y1 + d1[1] * k, x1, y1];
   }
   G.ve = ve;
@@ -250,7 +251,9 @@ function draw() {
   gE.innerHTML = ''; gN.innerHTML = ''; gL.innerHTML = '';
   // связи под узлами
   for (const e of G.ve) {
-    const c = e.c, d = `M${c[0]},${c[1]} C${c[2]},${c[3]} ${c[4]},${c[5]} ${c[6]},${c[7]}`;
+    const c = e.c, v = e.via;
+    const d = v == null ? `M${c[0]},${c[1]} C${c[2]},${c[3]} ${c[4]},${c[5]} ${c[6]},${c[7]}`
+      : `M${c[0]},${c[1]} C${c[0]},${c[1] + 40} ${v},${c[1] + 24} ${v},${c[1] + 80} L${v},${c[7] - 56} C${v},${c[7] - 22} ${c[6]},${c[7] - 34} ${c[6]},${c[7]}`;
     e.path = el('path', { d, class: 'edge k-' + e.kind, stroke: hue(edgeKey(e)), 'marker-end': `url(#ar-${edgeKey(e)})` }, gE);
     e.hit = el('path', { d, class: 'ehit' }, gE);
     bindEdge(e.hit, e);
